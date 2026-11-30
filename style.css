@@ -131,6 +131,7 @@ footer{padding:24px 20px;text-align:center;font-size:.9rem;color:var(--muted)}
 /* sticky bar (mobile) */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1.3fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--green)}
 .bar .btn{min-height:48px}
+.bar .call-sm{color:#f7efdc;border-color:#f7efdc99}
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#1c2a21;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:30;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
