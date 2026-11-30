@@ -22,6 +22,7 @@
 <script type="application/ld+json">{{JSONLD}}</script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Bỏ qua điều hướng</a>
 
 <header class="nav" id="top">
@@ -57,11 +58,15 @@
     <p class="phone-line">Hoặc gọi <a href="tel:{{PHONE}}">0916 064 725</a></p>
   </div>
   <div class="hero-art">
-    <img class="h1" src="img/non-lam-sung.webp" width="258" height="278" alt="Nón lâm sung vành rộng chằm dây xanh" fetchpriority="high">
-    <img class="h2" src="img/quat-dan-giot.webp" width="367" height="294" alt="Quạt đan nhiều màu hình giọt nước">
-    <img class="h3" src="img/mu-coi-la.webp" width="258" height="211" alt="Mũ cối lá có quai đeo">
+    <svg class="sun" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="46" fill="#d9a93f" opacity=".35"/><g stroke="#d9a93f" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M100 14v22M100 164v22M14 100h22M164 100h22M39 39l15 15M146 146l15 15M161 39l-15 15M54 146l-15 15"/></g></svg>
+    <figure class="arch"><img src="img/non-lam-sung.webp" width="720" height="720" alt="Nón lâm sung vành rộng chằm dây xanh" fetchpriority="high"><figcaption>Nón lâm sung</figcaption></figure>
+    <figure class="mini m1"><img src="img/quat-dan-giot.webp" width="720" height="720" alt="Quạt đan nhiều màu hình giọt nước"><figcaption>Quạt đan</figcaption></figure>
+    <figure class="mini m2"><img src="img/mu-coi-la.webp" width="720" height="720" alt="Mũ cối lá có quai đeo"><figcaption>Mũ cối lá</figcaption></figure>
+    <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="c" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="58" fill="#1f3d2b"/><text fill="#f5f0e1" font-size="11.5" letter-spacing="3" font-family="Be Vietnam Pro,sans-serif" font-weight="600"><textPath href="#c">LÀM THỦ CÔNG · LÁ &amp; TRE · </textPath></text><path d="M60 38 44 70c6 6 26 6 32 0z" fill="#d9a93f"/></svg>
   </div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div class="track"><span>Nón lâm sung</span><i>✦</i><span>Nón bo lá</span><i>✦</i><span>Mũ cối lá</span><i>✦</i><span>Quạt đan nan tre</span><i>✦</i><span>Quạt lá cọ</span><i>✦</i><span>Nón lâm sung</span><i>✦</i><span>Nón bo lá</span><i>✦</i><span>Mũ cối lá</span><i>✦</i><span>Quạt đan nan tre</span><i>✦</i><span>Quạt lá cọ</span><i>✦</i></div></div>
 
 <!-- TRUST -->
 <section class="trust" aria-label="Điểm nổi bật">
@@ -98,6 +103,20 @@
     <ul class="pgrid">
 {{CARDS}}    </ul>
     <p class="note">Giá chỉ để tham khảo, có thể thay đổi theo mẫu và số lượng. Bấm vào ảnh để xem nhanh thông tin từng mẫu.</p>
+  </div>
+</section>
+
+<!-- CLOSE-UP -->
+<section class="macro" aria-label="Cận cảnh chất liệu">
+  <div class="wrap">
+    <p class="eyebrow">Cận cảnh</p>
+    <h2>Chi tiết nhỏ làm nên chiếc nón</h2>
+    <ul class="mosaic">
+      <li class="t1"><img src="img/non-lam-sung-2.webp" alt="Cận cảnh đường chằm dây xanh trên nón lâm sung" loading="lazy" width="720" height="720"><span>Đường chằm đều tay</span></li>
+      <li class="t2"><img src="img/non-bo-la.webp" alt="Các vòng lá xếp khít của nón bo lá" loading="lazy" width="720" height="720"><span>Vòng lá xếp khít</span></li>
+      <li class="t3"><img src="img/quat-dan-hoa.webp" alt="Họa tiết nan tre đan của quạt" loading="lazy" width="720" height="720"><span>Nan tre đan họa tiết</span></li>
+      <li class="t4"><img src="img/mu-coi-la-2.webp" alt="Mặt trong mũ cối lá và quai đeo" loading="lazy" width="720" height="720"><span>Quai đeo chắc chắn</span></li>
+    </ul>
   </div>
 </section>
 
@@ -192,7 +211,7 @@
 
 <dialog id="qv" aria-labelledby="qv-name">
   <button class="qv-x" type="button" aria-label="Đóng">×</button>
-  <img id="qv-img" alt="" width="400" height="300">
+  <div class="qv-media"><img id="qv-img" alt="" width="720" height="720"><div class="qv-thumbs" id="qv-thumbs"></div></div>
   <div class="qv-body">
     <h3 id="qv-name"></h3>
     <p class="price" id="qv-price"></p>

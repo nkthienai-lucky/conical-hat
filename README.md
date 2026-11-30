@@ -16,3 +16,7 @@ Các mục sau do người làm trang tự điền để trang hoàn chỉnh, **
 - Chính sách giao hàng, thanh toán, đổi trả, giá sỉ "từ 10 cái", giờ trả lời Zalo 7:30–21:00.
 - Tên thương hiệu "Lá Việt".
 Phần đánh giá khách hàng cố ý chưa có: chỉ thêm khi có lời khen thật.
+
+## Ảnh
+- Ảnh gốc: `img/source/*.webp` (ảnh ghép đã đóng chữ). `python3 tools/make_images.py` cắt lại thành ảnh vuông đồng nhất `img/<id>.webp` (+ `-2` là ảnh phụ trong xem nhanh).
+- Có ảnh gốc rõ nét, chưa đóng chữ thì thay vào `img/source/` (hoặc sửa vùng cắt trong `tools/make_images.py`) rồi chạy lại hai lệnh `make_images.py` và `build.py`.

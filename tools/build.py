@@ -40,12 +40,14 @@ e = html.escape
 
 def card(p):
     w, h = Image.open(ROOT/f"img/{p['id']}.webp").size
-    data = json.dumps(dict(name=p["name"], price=p["price"], img=f"img/{p['id']}.webp", w=w, h=h,
+    imgs = [f"img/{p['id']}.webp"] + [f"img/{p['id']}-{k}.webp" for k in (2, 3, 4) if (ROOT/f"img/{p['id']}-{k}.webp").exists()]
+    data = json.dumps(dict(name=p["name"], price=p["price"], imgs=imgs,
                            desc=p["short"], specs=p["specs"]), ensure_ascii=False)
     badge = f'<span class="badge">{e(p["badge"])}</span>' if p["badge"] else ""
     return f'''      <li class="pcard" data-cat="{p["cat"]}">
         <button class="pimg" type="button" data-qv='{e(data, quote=True)}' aria-label="Xem nhanh {e(p["name"])}">
           <img src="img/{p["id"]}.webp" width="{w}" height="{h}" alt="{e(p["name"])}" loading="lazy" decoding="async">{badge}
+          <span class="qv-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Xem nhanh</span>
         </button>
         <div class="pbody">
           <h3>{e(p["name"])}</h3>

@@ -30,7 +30,19 @@
   const qv = $('#qv');
   $$('[data-qv]').forEach(b => b.addEventListener('click', () => {
     const d = JSON.parse(b.dataset.qv);
-    const img = $('#qv-img'); img.src = d.img; img.alt = d.name; img.width = d.w; img.height = d.h;
+    const img = $('#qv-img'); img.src = d.imgs[0]; img.alt = d.name;
+    const th = $('#qv-thumbs'); th.textContent = '';
+    if (d.imgs.length > 1) d.imgs.forEach((u, k) => {
+      const bt = document.createElement('button'), im = document.createElement('img');
+      bt.type = 'button'; bt.setAttribute('aria-label', 'Ảnh ' + (k + 1)); bt.setAttribute('aria-current', k === 0);
+      im.src = u; im.alt = ''; im.width = 48; im.height = 48; bt.append(im);
+      bt.addEventListener('click', () => {
+        img.classList.add('swap');
+        setTimeout(() => { img.src = u; img.classList.remove('swap'); }, 180);
+        [...th.children].forEach(c => c.setAttribute('aria-current', c === bt));
+      });
+      th.append(bt);
+    });
     $('#qv-name').textContent = d.name;
     $('#qv-price').innerHTML = '<small>Giá tham khảo</small> ' + d.price;
     $('#qv-desc').textContent = d.desc;
@@ -62,12 +74,25 @@
   });
 
   // hiện dần khi cuộn
-  const items = $$('.section .wrap > *, .opts li, .order li, .trust ul, .cats ul');
-  items.forEach(el => el.classList.add('rv'));
+  const items = $$('.section .wrap > *, .macro .wrap > *, .opts li, .order li, .trust ul, .cats ul, .pcard, .mosaic li');
+  items.forEach(el => {
+    el.classList.add('rv');
+    const sib = el.parentElement ? [...el.parentElement.children] : [];
+    el.style.setProperty('--i', Math.min(sib.indexOf(el), 7));
+  });
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } }), {threshold: .08});
     items.forEach(el => io.observe(el));
   } else items.forEach(el => el.classList.add('show'));
+
+  // thanh tiến độ cuộn + đổ bóng thanh đầu trang
+  const bar = $('.progress'), nav = $('.nav'); let tick = false;
+  const upd = () => {
+    const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    nav.classList.toggle('stuck', h.scrollTop > 8); tick = false;
+  };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, {passive: true}); upd();
 
   $('#y').textContent = new Date().getFullYear();
 })();
