@@ -1,10 +1,18 @@
-# Nón & Quạt Lá Việt
+# Lá Việt — Nón, mũ, quạt lá thủ công
 
-Trang bán hàng tĩnh (HTML/CSS/JS thuần, không build, không thư viện). Đặt hàng qua Zalo / điện thoại.
+Trang bán hàng tĩnh (HTML/CSS/JS thuần, không thư viện). Khách đặt hàng qua Zalo / điện thoại.
 
 Chạy thử: `python3 -m http.server 8000` rồi mở http://localhost:8000
 
 ## Chỉnh sửa
-- Số điện thoại / Zalo: tìm `0916064725` trong `index.html`.
-- Sản phẩm: mỗi sản phẩm là một thẻ `<li class="pcard">` trong `index.html`; ảnh ở thư mục `img/`.
-- Giá: đổi dòng `Liên hệ báo giá` của thẻ thành giá cụ thể.
+- `index.html` được SINH ra từ `tools/template.html` và `tools/build.py`. Sửa hai file đó rồi chạy `python3 tools/build.py` (cần Pillow).
+- Sản phẩm, giá, kích thước: danh sách `P` trong `tools/build.py`.
+- Số điện thoại / Zalo: biến `PHONE` trong `tools/build.py`.
+- Địa chỉ trang (cho SEO): biến `SITE` trong `tools/build.py`.
+
+## Nội dung MẪU cần thay bằng số liệu thật
+Các mục sau do người làm trang tự điền để trang hoàn chỉnh, **chưa phải số liệu thật**:
+- Giá, kích thước, chất liệu từng sản phẩm.
+- Chính sách giao hàng, thanh toán, đổi trả, giá sỉ "từ 10 cái", giờ trả lời Zalo 7:30–21:00.
+- Tên thương hiệu "Lá Việt".
+Phần đánh giá khách hàng cố ý chưa có: chỉ thêm khi có lời khen thật.
