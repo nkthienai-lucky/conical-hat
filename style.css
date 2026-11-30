@@ -1,12 +1,12 @@
 :root{
-  --ink:#1c2a21; --muted:#5b6a60; --bg:#f7efdc; --bg2:#efe3c4; --card:#fffaf0;
-  --green:#1f3d2b; --gold:#c9962f; --red:#b5482a; --line:#d9c9a0;
+  --ink:#1c2a21; --muted:#4a5a4f; --bg:#f7efdc; --bg2:#efe3c4; --card:#fffaf0;
+  --green:#1f3d2b; --gold:#d9a93f; --red:#9c3a1f; --line:#d9c9a0;
   --r:16px; --max:1080px;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  :root{--ink:#f1e8d0;--muted:#b7bfae;--bg:#14211a;--bg2:#1a2b21;--card:#1f3226;--line:#34503f;--green:#0e1a13}
+  :root{--ink:#f1e8d0;--muted:#b7bfae;--bg:#14211a;--bg2:#1a2b21;--card:#1f3226;--line:#34503f;--green:#0e1a13;--red:#e8846a}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -42,6 +42,7 @@ a{color:inherit}
 .hero{display:grid;gap:24px;align-items:center;max-width:var(--max);margin:0 auto;padding:48px 20px 24px}
 .lead{font-size:1.15rem;color:var(--muted);max-width:34em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn,.steps button,.guide summary,.menu-btn{cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;
   text-decoration:none;font-weight:600;border:2px solid var(--green);transition:transform .2s,background .2s}
 .btn.primary{background:var(--green);color:#f7efdc}
